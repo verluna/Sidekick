@@ -4,7 +4,7 @@ Sidekick requires macOS 14 or later. The universal app supports Apple silicon an
 
 ## Download
 
-1. Open the [latest GitHub release](https://github.com/ozlar34/sidekick/releases/latest).
+1. Open the [latest GitHub release](https://github.com/verluna-ai/Sidekick/releases/latest).
 2. Under **Assets**, download the app archive, currently `Sidekick-1.6.0.zip`. The **Source code** archives are for developers.
 3. Unzip the download and drag **Sidekick.app** into **Applications**.
 
@@ -24,9 +24,9 @@ The welcome window in 1.6.0 shows your notes folder and shortcut. Press **⌃⌥
 
 ## Updating
 
-Quit Sidekick, download the new app from [Releases](https://github.com/ozlar34/sidekick/releases), and replace the copy in Applications. Your notes live outside the app. Updating to 1.7 keeps your existing library in place.
+Quit Sidekick, download the new app from [Releases](https://github.com/verluna-ai/Sidekick/releases), and replace the copy in Applications. Your notes live outside the app. Updating to 1.7 keeps your existing library in place.
 
-Sidekick doesn’t update itself. To get release notifications, choose **Watch → Custom → Releases** on [GitHub](https://github.com/ozlar34/sidekick).
+Sidekick doesn’t update itself. To get release notifications, choose **Watch → Custom → Releases** on [GitHub](https://github.com/verluna-ai/Sidekick).
 
 ## Building locally
 

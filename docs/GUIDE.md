@@ -6,7 +6,7 @@ Open **Settings** with **⌘,** to set, change, or clear the shortcut. You can a
 
 ## Which version are you using?
 
-| Action | [1.6.0](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0) | [Latest source](../README.md#build-from-source) |
+| Action | [1.6.0](https://github.com/verluna-ai/Sidekick/releases/tag/v1.6.0) | [Latest source](../README.md#build-from-source) |
 | --- | --- | --- |
 | Global shortcut | ⌃⌥⌘N by default | Choose on first launch |
 | New note | ⌘T or ⌘N | ⌘T |
@@ -14,7 +14,7 @@ Open **Settings** with **⌘,** to set, change, or clear the shortcut. You can a
 | Open **Aa** | — | ⇧⌘F |
 | Choose a library in Settings | **Notes Folder → Browse** | **Notes folder → Open another folder** |
 
-[All 1.6.0 shortcuts](https://github.com/ozlar34/sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [All shortcuts on main](#keyboard-shortcuts)
+[All 1.6.0 shortcuts](https://github.com/verluna-ai/Sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [All shortcuts on main](#keyboard-shortcuts)
 
 The published version, **1.6.0**, saves new libraries in `~/Library/Application Support/Sidekick`. The rest of this guide covers `main`.
 

@@ -10,7 +10,7 @@ Sidekick is an ADHD-friendly Markdown notepad for Mac, built to cut down on cont
 
 **Works with AI tools.** Sidekick saves each note as a plain `.md` file. With your permission, AI assistants that support local files can read and edit those notes directly. No exports or plugins needed.
 
-**[Download 1.6.0](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0)** · [Install guide](docs/INSTALL.md) · [Shortcuts](docs/GUIDE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+**[Download 1.6.0](https://github.com/verluna-ai/Sidekick/releases/tag/v1.6.0)** · [Install guide](docs/INSTALL.md) · [Shortcuts](docs/GUIDE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 
 <p align="center">
   <picture>
@@ -48,13 +48,13 @@ Sidekick is an ADHD-friendly Markdown notepad for Mac, built to cut down on cont
 
 Requires macOS 14 or later. Universal download for Apple silicon and Intel, tested on Apple silicon only.
 
-1. Download `Sidekick-1.6.0.zip` from [Releases](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0), unzip it, and move **Sidekick.app** to Applications.
+1. Download `Sidekick-1.6.0.zip` from [Releases](https://github.com/verluna-ai/Sidekick/releases/tag/v1.6.0), unzip it, and move **Sidekick.app** to Applications.
 2. Open Sidekick. The download isn’t notarized by Apple. If macOS blocks it, follow the [first launch instructions](docs/INSTALL.md#first-launch).
 3. Click the menu bar icon, then press <kbd>⌘T</kbd> to start a note. Change the shortcut or notes folder in **Settings** (<kbd>⌘,</kbd>).
 
 **On [main](#build-from-source)**, click **Record Shortcut** on first launch and press the keys you want to use from any app. New installs start with no global shortcut. Updates keep your saved shortcut.
 
-[Updating](docs/INSTALL.md#updating) · [1.6 shortcuts](https://github.com/ozlar34/sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [1.7 shortcuts](docs/GUIDE.md#keyboard-shortcuts)
+[Updating](docs/INSTALL.md#updating) · [1.6 shortcuts](https://github.com/verluna-ai/Sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [1.7 shortcuts](docs/GUIDE.md#keyboard-shortcuts)
 
 ## How it works
 
@@ -69,7 +69,7 @@ Markdown files  ↔  NoteStore  ↔  OpenNote  ↔  NoteTextView  ↔  NoteDocum
 To try the latest changes on `main`, use full Xcode 15 or later with Swift 5.9 or later.
 
 ```bash
-git clone https://github.com/ozlar34/sidekick.git
+git clone https://github.com/verluna-ai/Sidekick.git
 cd sidekick
 Scripts/make-app.sh .build/Sidekick.app
 ```
@@ -80,7 +80,7 @@ The build goes to `.build/Sidekick.app` and leaves your installed app in place. 
 
 ## Status
 
-**1.6.0** is the [latest published release](https://github.com/ozlar34/sidekick/releases/latest). **1.7.0-rc.1** introduced folders, checklist progress, search previews, and a chance to review unsaved edits before quitting. The latest source also lets you choose your first global shortcut during setup.
+**1.6.0** is the [latest published release](https://github.com/verluna-ai/Sidekick/releases/latest). **1.7.0-rc.1** introduced folders, checklist progress, search previews, and a chance to review unsaved edits before quitting. The latest source also lets you choose your first global shortcut during setup.
 
 See the [changelog](CHANGELOG.md) for the full release notes and the [roadmap](docs/ROADMAP.md) for what’s next.
 
