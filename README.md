@@ -5,8 +5,10 @@
   </picture>
 </p>
 
-**A Markdown notepad at the edge of your Mac’s screen.**
-Click the menu bar icon or use your own global shortcut to slide Sidekick in from the right. Jot something down, press <kbd>Esc</kbd>, and get back to work. Each note is a plain `.md` file you can open in any editor.
+**Capture a thought without losing your place.**
+Sidekick is an ADHD-friendly Markdown notepad for Mac, built to cut down on context switching. Open it from the menu bar or with your own shortcut, jot down what’s on your mind, and press <kbd>Esc</kbd>. Your work stays in view.
+
+**Works with AI tools.** Sidekick saves each note as a plain `.md` file. With your permission, AI assistants that support local files can read and edit those notes directly. No exports or plugins needed.
 
 **[Download 1.6.0](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0)** · [Install guide](docs/INSTALL.md) · [Shortcuts](docs/GUIDE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 
@@ -24,10 +26,12 @@ Click the menu bar icon or use your own global shortcut to slide Sidekick in fro
 | Task | Sidekick |
 | --- | --- |
 | **Capture** | Press <kbd>⌘T</kbd> for a new note. Sidekick saves as you type and uses the title as the filename. |
+| **Focus** | Pin a note called *Later*. When you remember something mid-task, add a line and keep going. |
 | **Write** | Type Markdown or format text directly. Paste a URL over selected text to make a link. |
 | **Organize** | Pin notes or drag them into order. In 1.7, each sidebar folder is a real folder in Finder. |
 | **Tasks** | Make a checklist with <kbd>⇧⌘L</kbd>. In 1.7, a ring beside each heading shows your progress. |
 | **Find** | Search by title, text, or link address. In 1.7, preview results with <kbd>↑</kbd> and <kbd>↓</kbd> without leaving your draft. |
+| **Use AI** | Ask your assistant to turn the action items in `Meeting.md` into a checklist. When it saves the file, the checklist appears in Sidekick. |
 
 | Browse | Write | Search |
 | --- | --- | --- |
