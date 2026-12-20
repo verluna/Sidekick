@@ -1,135 +1,83 @@
-![Sidekick — hotkey-summoned, edge-anchored notes panel for macOS](docs/banner.png)
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/sidekick-dark.png">
+    <img src="docs/media/sidekick-light.png" height="56" alt="Sidekick">
+  </picture>
+</p>
 
-# Sidekick
+**A Markdown notepad at the edge of your Mac’s screen.**
+Press <kbd>⌃⌥⌘N</kbd> in any app to slide Sidekick in from the right. Jot something down, press <kbd>Esc</kbd>, and get back to work. Each note is a plain `.md` file you can open in any editor.
 
-Sidekick is a notes panel for macOS. Press a global shortcut and a panel slides in from the right edge of the screen. You write, then press the shortcut or Escape and it goes away. Each note is a plain `.md` file in a folder you choose, so any other app can open it. The idea is close to SideNotes; the difference is that your notes stay plain files.
+**[Download 1.6.0](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0)** · [Install guide](docs/INSTALL.md) · [Shortcuts](docs/GUIDE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 
-![Sidekick edge panel summoned with the formatting toolbar and a sample note](docs/sidekick.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/panel-dark.png">
+    <img src="docs/media/panel-light.png" width="760" alt="Sidekick on the right edge of the desktop, with the Studio folder open and one of three tasks complete in Launch checklist">
+  </picture>
+  <br>
+  <sub>Screenshots show <strong>1.7.0-rc.1</strong> on <a href="#build-from-source">main</a> with sample notes. The latest published version is <strong>1.6.0</strong>.</sub>
+</p>
 
-## Features
+## What it does
 
-- A global shortcut shows and hides the panel. The panel floats at the screen edge and stays out of the way.
-- A rich-text editor over plain markdown. Formatting shows as formatting, not as markers: bold, italic, underline, strikethrough, inline code, links, headings, lists, checklists, quotes, dividers, code blocks and tables.
-- Click a task circle or press ⌘Return to toggle completion. A ring and count beside each heading track the tasks below it. Tasks before the first heading count toward the badge beside the note details. Blank tasks are ignored.
-- Select text to bring up the floating formatting toolbar. Click … for headings, lists, quotes and strikethrough. Escape hides the toolbar and keeps the text selected.
-- Your files stay as you wrote them. A block you did not touch is saved byte for byte, so your markdown keeps its spelling (`__bold__`, `*` bullets, CRLF line endings).
-- One `.md` file per note, in a folder you choose. A note's title is its file name. Changes made by other apps show up in the panel.
-- A sidebar to switch, pin and delete notes, and to drag them into the order you want.
-- Folders, one level deep. Unsorted shows notes saved directly in your notes directory. Each folder in the sidebar corresponds to a real subfolder on disk.
-- Deleted notes go to the Trash, and Undo brings one back.
-- Click **Find** below the note or press ⌘F to find text. Expand **Replace** to change one match or all matches in the open note. Choose **All notes** or click the sidebar magnifying glass to search the library.
-- In All notes, hover over a result or use ↑ and ↓ for a read-only preview. Return or a click opens the note at the first match. Esc returns to your draft. In a narrow panel, click Show all results to browse the list.
-- Native macOS app (Swift, SwiftUI and AppKit). No Electron, no web view.
-
-What changed in each version, and what comes in the next one, is in [CHANGELOG.md](CHANGELOG.md).
-
-## Install
-
-Requires macOS 14 or later. The app is a universal build (Apple Silicon and Intel); it is tested on Apple Silicon only.
-
-**Why macOS blocks it.** Sidekick is not notarized by Apple. Notarization needs a paid Apple Developer account, and this free project does not have one. So the first time you open the app, macOS says it cannot check it and does not open it. The source code is open: you can read it, or [build the app yourself](#build-from-source).
-
-1. Download `Sidekick-<version>.zip` from the [latest release](https://github.com/ozlar34/Sidekick/releases/latest).
-2. Unzip it and move `Sidekick.app` to your Applications folder.
-3. Open `Sidekick.app`. macOS blocks it and shows “Sidekick” Not Opened. Click **Done**, not **Move to Trash**.
-4. Open System Settings → Privacy & Security and scroll down to Security. Next to the message about Sidekick, click **Open Anyway**. Confirm, and enter your login password when asked. The button shows for about an hour after you tried to open the app.
-5. Open Sidekick again. macOS remembers your choice, so later launches open normally.
-
-On macOS 15 and later, Control-click → Open no longer gets past this block; use step 4.
-
-If step 4 does not work, you can remove the download mark in Terminal instead, then open the app:
-
-```
-xattr -dr com.apple.quarantine /Applications/Sidekick.app
-```
-
-On first launch, start typing in the blank note or click the shortcut in the welcome card to change it. The card fades when you start writing. If the folder already contains notes, a separate welcome window keeps them in view.
-
-## Use
-
-Press **Control-Option-Command-N** (⌃⌥⌘N) to show or hide the panel. You can change this shortcut in Settings. A click on the Sidekick icon in the menu bar also shows the panel; a right-click shows Discover Sidekick, Settings and Quit.
-
-Open **Help → Discover Sidekick** for a guide to writing, organizing, searching and managing your files. You can also change the global shortcut in the Basics tab.
-
-New installations save Markdown files in `~/Sidekick`. If that name is already in use, Sidekick picks a free name such as `~/Sidekick 2`. Existing libraries stay in place when you update. The welcome card lets you start typing immediately or choose a folder in iCloud Drive or elsewhere on your Mac.
-
-Press **⌘,** to open Settings in the panel. Expand **Notes folder** to see its path or reveal it in Finder.
-
-- **Move my notes** transfers notes, folders, pins and order to an empty folder. Sidekick verifies the copies before putting the original note files in the Trash. Other files stay in place.
-- **Open another folder** switches libraries and leaves your current files in place.
-
-Press **⌥⌘T** in a note to focus the toolbar. Use ← and → to see each tool’s name and shortcut. Link is available when you select text or put the caret in a link. Press Return or Space to use a tool, or Escape to go back to writing.
-
-In Settings and the **Aa** formatting menu, use Tab, Shift-Tab or ↑ and ↓ to move the outline. Press Space or Return to activate the highlighted control. Use ← and → to adjust panel width or collapse and expand the notes folder. In Aa, the checkmark stays on the current style as you browse.
-
-Press **Escape** to return to the editor with your selection intact.
-
-### Keyboard shortcuts
-
-| Action | Keys |
+| Task | Sidekick |
 | --- | --- |
-| Show or hide the panel (anywhere) | ⌃⌥⌘N |
-| Hide the panel (first closes the find bar or clears a search) | Escape |
-| New note, ready to type in the body | ⌘T |
-| Browse notes | ⌥⌘S |
-| Move through the list, collapse or expand a folder | ↑ ↓, ← → |
-| Open the highlighted note, or return to the original note | Return, Escape |
-| New folder | ⇧⌘N |
-| Reload notes from the folder | ⌘R |
-| Find in note, next, previous | ⌘F, ⌘G, ⇧⌘G |
-| Use selection for Find | ⌘E |
-| Undo, redo | ⌘Z, ⇧⌘Z |
-| Restore the last deleted note before editing text | ⌘Z |
-| Focus the editor toolbar | ⌥⌘T |
-| Move between tools, activate a tool, return to writing | ← → or Tab, Return or Space, Escape |
-| Open or close Aa in the editor | ⇧⌘F |
-| Bold, italic, underline | ⌘B, ⌘I, ⌘U |
-| Strikethrough | ⇧⌘X |
-| Inline code | ⌥⌘C |
-| Link (add or edit) | ⌘K |
-| Bulleted list, numbered list, quote | ⇧⌘8, ⇧⌘7, ⇧⌘9 |
-| Checklist | ⇧⌘L |
-| Heading 1, 2, 3, body text | ⌥⌘1, ⌥⌘2, ⌥⌘3, ⌥⌘0 |
-| Open a link | ⌘-click |
-| Rename from the start of the note | ⇧Tab |
-| Move from the title to the note | Return or Tab |
-| Insert a divider | type `/hr` or `/divider` on an empty line |
-| Settings | ⌘, |
+| **Capture** | Press <kbd>⌘T</kbd> for a new note. Sidekick saves as you type and uses the title as the filename. |
+| **Write** | Type Markdown or format text directly. Paste a URL over selected text to make a link. |
+| **Organize** | Pin notes or drag them into order. In 1.7, each sidebar folder is a real folder in Finder. |
+| **Tasks** | Make a checklist with <kbd>⇧⌘L</kbd>. In 1.7, a ring beside each heading shows your progress. |
+| **Find** | Search by title, text, or link address. In 1.7, preview results with <kbd>↑</kbd> and <kbd>↓</kbd> without leaving your draft. |
 
-Cut, copy, paste and select all use the usual ⌘X, ⌘C, ⌘V and ⌘A. To delete a note, middle-click its sidebar row or choose Delete from the row’s context menu or the Note menu. Check the filename and click **Move to Trash** to confirm. Press Escape to cancel.
+| Browse | Write | Search |
+| --- | --- | --- |
+| ![Studio and Unsorted in the compact sidebar](docs/media/browse.png) | ![Launch checklist with a progress ring beside Before Thursday](docs/media/editor.png) | ![All notes search for Nina with a preview of Design review](docs/media/search.png) |
 
-## Privacy
+## Principles
 
-- No account, no telemetry, no analytics, no crash reports.
-- Your notes are files in your folder. Sidekick sends them nowhere.
-- By default, Sidekick makes no network requests.
-- One setting makes requests: "Show Site Icons in Links" (off by default). When you turn it on, Sidekick asks each linked site for `https://<site>/favicon.ico`, without cookies, and keeps the icon in your Caches folder (`~/Library/Caches`), not in your notes. Links to addresses on your local network never get an icon or a request.
-- A ⌘-click on a link opens it in your default browser.
+- **Your files stay yours.** Edit a note in another app and Sidekick picks up the change.
+- **Keep the original Markdown.** Untouched blocks retain every byte, including line endings.
+- **Private by default.** No account or telemetry. [Site icons](docs/GUIDE.md#privacy) are optional and off by default.
+- **Native to macOS.** Built with SwiftUI and AppKit, always available from the menu bar.
 
-## Updating
+## Quick start
 
-Sidekick does not update itself. To update, download the new zip from [Releases](https://github.com/ozlar34/Sidekick/releases) and replace the app in your Applications folder. Your notes are not in the app, so they stay. To get a notice when a new version comes out, use **Watch → Custom → Releases** on the GitHub repository page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+Requires macOS 14 or later. Universal download for Apple silicon and Intel, tested on Apple silicon only.
+
+1. Download `Sidekick-1.6.0.zip` from [Releases](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0), unzip it, and move **Sidekick.app** to Applications.
+2. Open Sidekick. The download isn’t notarized by Apple. If macOS blocks it, follow the [first launch instructions](docs/INSTALL.md#first-launch).
+3. Press <kbd>⌃⌥⌘N</kbd> (Control–Option–Command–N), then <kbd>⌘T</kbd> to start a note. Change the shortcut or notes folder in **Settings** (<kbd>⌘,</kbd>).
+
+[Updating](docs/INSTALL.md#updating) · [1.6 shortcuts](https://github.com/ozlar34/sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [1.7 shortcuts](docs/GUIDE.md#keyboard-shortcuts)
+
+## How it works
+
+```text
+Markdown files  ↔  NoteStore  ↔  OpenNote  ↔  NoteTextView  ↔  NoteDocument
+```
+
+[NoteStore](Sources/Sidekick/Store) watches your folder. [OpenNote](Sources/Sidekick/NewEditor/OpenNote.swift) checks for changes on disk before saving. The [editor](Sources/Sidekick/NewEditor) displays formatted text, and [NoteDocument](Sources/NoteDocument) reads and writes Markdown.
 
 ## Build from source
 
-Requires Xcode 15 or later (Swift 5.9 or later).
+To try the 1.7 release candidate, use full Xcode 15 or later with Swift 5.9 or later.
 
+```bash
+git clone https://github.com/ozlar34/sidekick.git
+cd sidekick
+Scripts/make-app.sh .build/Sidekick.app --version 1.7.0-rc.1
 ```
-./build-and-run.sh
-```
 
-This builds a release app to `/Applications/Sidekick.app` and opens it.
+The build goes to `.build/Sidekick.app` and leaves your installed app in place. Quit any running copy before opening it. Run the test suite with `swift test`.
 
-To make the release zip: `Scripts/package.sh <version>` writes `dist/Sidekick-<version>.zip`.
+[Architecture](docs/ARCHITECTURE.md) · [Debug harness](docs/DEBUG-HARNESS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-How the code is laid out: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Tests run with `swift test`; CI runs them on every push and pull request. Debug builds have a control server for automated UI tests: see [docs/DEBUG-HARNESS.md](docs/DEBUG-HARNESS.md).
+## Status
 
-Sidekick was built with the help of [Claude Code](https://claude.ai/code).
+**1.6.0** is the [latest published release](https://github.com/ozlar34/sidekick/releases/latest). **1.7.0-rc.1** is on `main` for testing. It adds folders, checklist progress, search previews, and a chance to review unsaved edits before quitting. Updates keep existing libraries in place.
 
-## Contributing
-
-Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+See the [changelog](CHANGELOG.md) for the full release notes and the [roadmap](docs/ROADMAP.md) for what’s next.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE) © Oğuz Oral. Built with help from [Claude Code](https://claude.ai/code).
