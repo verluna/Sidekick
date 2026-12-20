@@ -1,19 +1,22 @@
 # Using Sidekick
 
-Press **⌃⌥⌘N** (Control–Option–Command–N) anywhere on your Mac to show or hide Sidekick. Click the menu bar icon to show the panel, or right-click it for Settings and Quit. Change the shortcut in **Settings** with **⌘,**.
+On first launch with the latest source, click **Record Shortcut** next to **Global shortcut**, then press the key combination you want to use to show or hide Sidekick from any app. The field starts empty. If you skip it, click the menu bar icon to show or hide the panel.
+
+Open **Settings** with **⌘,** to set, change, or clear the shortcut. You can also right-click the menu bar icon for Settings. Updating keeps your saved shortcut, including one assigned by a previous version.
 
 ## Which version are you using?
 
-| Action | [1.6.0](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0) | [1.7.0-rc.1](../README.md#build-from-source) |
+| Action | [1.6.0](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0) | [Latest source](../README.md#build-from-source) |
 | --- | --- | --- |
+| Global shortcut | ⌃⌥⌘N by default | Choose on first launch |
 | New note | ⌘T or ⌘N | ⌘T |
 | Search all notes | ⇧⌘F | ⌘F → **All notes** |
 | Open **Aa** | — | ⇧⌘F |
 | Choose a library in Settings | **Notes Folder → Browse** | **Notes folder → Open another folder** |
 
-[All 1.6.0 shortcuts](https://github.com/ozlar34/sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [All 1.7.0-rc.1 shortcuts](#keyboard-shortcuts)
+[All 1.6.0 shortcuts](https://github.com/ozlar34/sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [All shortcuts on main](#keyboard-shortcuts)
 
-The published version, **1.6.0**, saves new libraries in `~/Library/Application Support/Sidekick`. The rest of this guide covers **1.7.0-rc.1**.
+The published version, **1.6.0**, saves new libraries in `~/Library/Application Support/Sidekick`. The rest of this guide covers `main`.
 
 ## Write a note
 
@@ -48,7 +51,7 @@ Edits from other apps appear automatically. If you also have unsaved edits, choo
 
 | Action | Keys |
 | --- | --- |
-| Show or hide the panel (anywhere) | ⌃⌥⌘N |
+| Show or hide the panel (anywhere) | Your global shortcut, unassigned until you set it |
 | Hide the panel (first closes the find bar or clears a search) | Escape |
 | New note, ready to type in the body | ⌘T |
 | Browse notes | ⌥⌘S |

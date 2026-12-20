@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- New installations start without a global shortcut. Choose one on first launch or later in Settings. You can always click the menu bar icon to show or hide Sidekick. Updates keep the shortcut already saved on your Mac.
+
 ## [1.7.0-rc.1] - 2026-12-18
 
 ### Added

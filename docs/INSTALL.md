@@ -30,7 +30,7 @@ Sidekick doesnâ€™t update itself. To get release notifications, choose **Watch â
 
 ## Building locally
 
-Follow the [build instructions](../README.md#build-from-source) to make an app in the checkout. The local release build uses the same notes folder as the installed app.
+Follow the [build instructions](../README.md#build-from-source) to make an app in the checkout. The local release build uses the same notes folder as the installed app. On a fresh install from `main`, click **Record Shortcut** in the welcome card or window to choose your global shortcut. You can leave it blank and use the menu bar icon. Upgrades keep your saved shortcut.
 
 - `./build-and-run.sh` replaces `/Applications/Sidekick.app`, stops any running copy, and launches the new build.
 - `Scripts/package.sh <version>` creates the universal archive at `dist/Sidekick-<version>.zip`.

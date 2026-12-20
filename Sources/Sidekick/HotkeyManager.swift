@@ -1,34 +1,20 @@
-/// Global hotkey registration wrapping the KeyboardShortcuts library.
-///
-/// Pattern sources:
-///   - HotkeyManager.swift (self-analog — public shape preserved so AppDelegate compiles unchanged)
-import Foundation
 import KeyboardShortcuts
 
 extension KeyboardShortcuts.Name {
-    static let togglePanel = Self(
-        "togglePanel",
-        default: .init(Defaults.isolated ? .p : .n, modifiers: [.control, .option, .command])
-    )
+    // Keep the existing key so upgrades retain the user's shortcut. A fresh install claims no keys.
+    static let togglePanel = Self("togglePanel")
 }
 
 final class HotkeyManager {
-
-    /// Fires whenever the registered hotkey is pressed.
     var onPress: (() -> Void)?
 
-    /// Registers the togglePanel hotkey via KeyboardShortcuts library.
-    /// Safe to call once at launch. Returns true always (KeyboardShortcuts manages registration internally).
-    @discardableResult
-    func register() -> Bool {
+    /// Listen even when unassigned. The recorder registers the chosen keys without a relaunch.
+    func register() {
         KeyboardShortcuts.onKeyUp(for: .togglePanel) { [weak self] in
             self?.onPress?()
         }
-        NSLog("[Sidekick] hotkey registered via KeyboardShortcuts")
-        return true
     }
 
-    /// Unregisters all KeyboardShortcuts handlers. Call from `applicationWillTerminate`.
     func unregister() {
         KeyboardShortcuts.removeAllHandlers()
     }

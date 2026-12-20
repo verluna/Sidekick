@@ -6,7 +6,7 @@
 </p>
 
 **A Markdown notepad at the edge of your Mac’s screen.**
-Press <kbd>⌃⌥⌘N</kbd> in any app to slide Sidekick in from the right. Jot something down, press <kbd>Esc</kbd>, and get back to work. Each note is a plain `.md` file you can open in any editor.
+Click the menu bar icon or use your own global shortcut to slide Sidekick in from the right. Jot something down, press <kbd>Esc</kbd>, and get back to work. Each note is a plain `.md` file you can open in any editor.
 
 **[Download 1.6.0](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0)** · [Install guide](docs/INSTALL.md) · [Shortcuts](docs/GUIDE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 
@@ -16,7 +16,7 @@ Press <kbd>⌃⌥⌘N</kbd> in any app to slide Sidekick in from the right. Jot 
     <img src="docs/media/panel-light.png" width="760" alt="Sidekick on the right edge of the desktop, with the Studio folder open and one of three tasks complete in Launch checklist">
   </picture>
   <br>
-  <sub>Screenshots show <strong>1.7.0-rc.1</strong> on <a href="#build-from-source">main</a> with sample notes. The latest published version is <strong>1.6.0</strong>.</sub>
+  <sub>Screenshots show <strong>1.7.0-rc.1</strong> with sample notes. The latest published version is <strong>1.6.0</strong>.</sub>
 </p>
 
 ## What it does
@@ -46,7 +46,9 @@ Requires macOS 14 or later. Universal download for Apple silicon and Intel, test
 
 1. Download `Sidekick-1.6.0.zip` from [Releases](https://github.com/ozlar34/sidekick/releases/tag/v1.6.0), unzip it, and move **Sidekick.app** to Applications.
 2. Open Sidekick. The download isn’t notarized by Apple. If macOS blocks it, follow the [first launch instructions](docs/INSTALL.md#first-launch).
-3. Press <kbd>⌃⌥⌘N</kbd> (Control–Option–Command–N), then <kbd>⌘T</kbd> to start a note. Change the shortcut or notes folder in **Settings** (<kbd>⌘,</kbd>).
+3. Click the menu bar icon, then press <kbd>⌘T</kbd> to start a note. Change the shortcut or notes folder in **Settings** (<kbd>⌘,</kbd>).
+
+**On [main](#build-from-source)**, click **Record Shortcut** on first launch and press the keys you want to use from any app. New installs start with no global shortcut. Updates keep your saved shortcut.
 
 [Updating](docs/INSTALL.md#updating) · [1.6 shortcuts](https://github.com/ozlar34/sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [1.7 shortcuts](docs/GUIDE.md#keyboard-shortcuts)
 
@@ -60,12 +62,12 @@ Markdown files  ↔  NoteStore  ↔  OpenNote  ↔  NoteTextView  ↔  NoteDocum
 
 ## Build from source
 
-To try the 1.7 release candidate, use full Xcode 15 or later with Swift 5.9 or later.
+To try the latest changes on `main`, use full Xcode 15 or later with Swift 5.9 or later.
 
 ```bash
 git clone https://github.com/ozlar34/sidekick.git
 cd sidekick
-Scripts/make-app.sh .build/Sidekick.app --version 1.7.0-rc.1
+Scripts/make-app.sh .build/Sidekick.app
 ```
 
 The build goes to `.build/Sidekick.app` and leaves your installed app in place. Quit any running copy before opening it. Run the test suite with `swift test`.
@@ -74,7 +76,7 @@ The build goes to `.build/Sidekick.app` and leaves your installed app in place. 
 
 ## Status
 
-**1.6.0** is the [latest published release](https://github.com/ozlar34/sidekick/releases/latest). **1.7.0-rc.1** is on `main` for testing. It adds folders, checklist progress, search previews, and a chance to review unsaved edits before quitting. Updates keep existing libraries in place.
+**1.6.0** is the [latest published release](https://github.com/ozlar34/sidekick/releases/latest). **1.7.0-rc.1** introduced folders, checklist progress, search previews, and a chance to review unsaved edits before quitting. The latest source also lets you choose your first global shortcut during setup.
 
 See the [changelog](CHANGELOG.md) for the full release notes and the [roadmap](docs/ROADMAP.md) for what’s next.
 

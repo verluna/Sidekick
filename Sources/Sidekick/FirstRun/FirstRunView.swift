@@ -1,5 +1,4 @@
 import SwiftUI
-import KeyboardShortcuts
 
 struct FirstRunView: View {
     let sampleLibrary: Bool
@@ -23,13 +22,9 @@ struct FirstRunView: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, 6)
 
-            HStack(spacing: 10) {
-                Text("Show or hide from any app")
-                KeyboardShortcuts.Recorder(for: .togglePanel).fixedSize()
-                    .accessibilityLabel("Global shortcut")
-            }
-            .font(.callout)
-            .padding(.top, 22)
+            WelcomeShortcut()
+                .font(.callout)
+                .padding(.top, 22)
 
             Button("Discover Sidekick") { (NSApp.delegate as? AppDelegate)?.openGuide() }
                 .buttonStyle(.link)

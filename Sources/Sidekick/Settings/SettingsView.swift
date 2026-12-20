@@ -88,8 +88,7 @@ struct SettingsView: View {
                         }
                         group {
                             row(.shortcut, "keyboard", "Global shortcut") {
-                                KeyboardShortcuts.Recorder(for: .togglePanel, onChange: handleShortcutChange)
-                                    .fixedSize().accessibilityLabel("Global shortcut")
+                                GlobalShortcutRecorder(onChange: handleShortcutChange)
                                     .focused($recording)
                                     .accessibilityHint("Press Return to record a new shortcut.")
                             }

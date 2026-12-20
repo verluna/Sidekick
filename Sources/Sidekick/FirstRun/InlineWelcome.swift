@@ -1,5 +1,4 @@
 import SwiftUI
-import KeyboardShortcuts
 
 /// A sibling of the editor. No welcome text, attachments or example files ever enter the draft.
 struct InlineWelcome: View {
@@ -21,10 +20,7 @@ struct InlineWelcome: View {
                 }
                 .foregroundStyle(.secondary).accessibilityLabel("Dismiss welcome")
             }
-            VStack(alignment: .leading, spacing: 5) {
-                shortcutRow
-                Text("Click the shortcut to change it.").foregroundStyle(.secondary)
-            }
+            WelcomeShortcut(onRecord: focusEditor)
             HStack {
                 Text("New note")
                 Spacer()
@@ -67,17 +63,25 @@ struct InlineWelcome: View {
         .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 14))
         .frame(maxWidth: 350)
     }
+}
 
-    private var shortcutRow: some View {
-        HStack {
-            Text("Show or hide")
-            Spacer(minLength: 4)
-            KeyboardShortcuts.Recorder(for: .togglePanel) { shortcut in
-                // Let the recorder finish resigning its field editor first.
-                if shortcut != nil { DispatchQueue.main.async { focusEditor() } }
+/// Both first-launch paths offer the same blank recorder, even when the library already has notes.
+struct WelcomeShortcut: View {
+    var onRecord: (() -> Void)? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text("Global shortcut").fontWeight(.medium)
+                Spacer(minLength: 4)
+                GlobalShortcutRecorder { shortcut in
+                    // Let the recorder resign its field editor before returning to the draft.
+                    if shortcut != nil, let onRecord { DispatchQueue.main.async { onRecord() } }
+                }
             }
-            .fixedSize().accessibilityLabel("Change global shortcut")
-            .help("Click to set the shortcut that shows or hides Sidekick from any app")
+            Text("Choose a shortcut to show or hide Sidekick from any app.")
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

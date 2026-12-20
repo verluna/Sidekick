@@ -1,5 +1,4 @@
 import SwiftUI
-import KeyboardShortcuts
 
 enum GuideTopic: String, CaseIterable {
     case basics = "Basics", organize = "Organize", writing = "Writing", find = "Search", files = "Files"
@@ -87,8 +86,7 @@ private struct DiscoveryGuide: View {
                             }
                             Text(tip.detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             if topic == .basics && index == 0 {
-                                KeyboardShortcuts.Recorder(for: .togglePanel)
-                                    .accessibilityLabel("Global shortcut").padding(.top, 4)
+                                GlobalShortcutRecorder().padding(.top, 4)
                             }
                         }
                     }

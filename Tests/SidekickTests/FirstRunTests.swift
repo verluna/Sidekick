@@ -1,4 +1,5 @@
 import XCTest
+import KeyboardShortcuts
 @testable import Sidekick
 
 /// The welcome window shows to a new install once, and not to an install that was used before or already saw it.
@@ -12,6 +13,12 @@ final class FirstRunTests: XCTestCase {
     }
 
     override func tearDown() { defaults.removePersistentDomain(forName: suite) }
+
+    func test_panelShortcutHasNoDefaultAndKeepsExistingPreferenceKey() {
+        let name = KeyboardShortcuts.Name.togglePanel
+        XCTAssertNil(name.defaultShortcut)
+        XCTAssertEqual(name.rawValue, "togglePanel")
+    }
 
     func test_newInstall_shows() {
         XCTAssertTrue(FirstRun.shouldShow(defaults: defaults))

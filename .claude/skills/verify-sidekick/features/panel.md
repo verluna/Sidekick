@@ -15,7 +15,7 @@ The panel slides in at the right screen edge on the global hotkey and slides out
 
 ## How to get to it (user POV)
 
-- Global hotkey (default ⌃⌥⌘N), or the menu bar icon > Toggle Sidekick Panel.
+- Click the menu bar icon or use the global shortcut chosen on first launch or in Settings. New installations have no default shortcut.
 - Settings: ⌘, with the panel open, the gear button at the top of the sidebar, or the menu bar icon > Settings.
 - Welcome card or window on first launch. Reopen Discover Sidekick from Help or by right-clicking the menu bar icon.
 
@@ -29,7 +29,7 @@ Preconditions:
 - **Dismiss (`panel-dismiss`).** `skv.type_("x")` then at once `sk.call("POST", "/dismiss")`; `skv.wait(lambda s: not s["panelVisible"], "hidden")`. The note file already contains the `x` (flush on dismiss).
 - **Appearance (`panel-appearance`).** `sk.call("POST", "/appearance", {"mode": "light"})`, screenshot; the same with `"dark"`; end with `"system"`. Both screenshots are readable (text against background, selected row visible).
 - **Settings (`settings-open`).** `w = sk.call("POST", "/settings")["windowNumber"]`, then `sk.call("POST", "/screenshot", {"path": E + "/settings.png", "window": "settings"})`. The window number matches the panel. Check `showingSettings` and capture the recorder, notes folder and Dock option. Expand Notes folder without invoking any actions. Press Escape and verify the editor selection survives.
-- **Welcome card (`first-run`).** With those three keys deleted, launch with an empty fixture directory. The panel opens automatically. Capture the card, type with `sk.call("POST", "/type", {"text":"Quick thought","to":"focused"})`, and check the card fades and the file contains only that note. Relaunch without resetting preferences and summon the panel. The card stays gone.
+- **Welcome card (`first-run`).** With those three keys deleted, launch with an empty fixture directory. The panel opens automatically. With no saved shortcut, check that the Global shortcut field shows Record Shortcut. Capture the card, type with `sk.call("POST", "/type", {"text":"Quick thought","to":"focused"})`, and check the card fades and the file contains only that note. Relaunch without resetting preferences and summon the panel. The card stays gone.
 - **Settings accessibility (`settings-accessibility`).** After ⌘, read `sk.call("GET", "/accessibility")["elements"]`. Check the Global shortcut field, the three labeled switches and the Panel width slider’s `valueDescription`. Expand Notes folder with Return and check its value changes to Expanded. Verify the three folder actions are available without activating them. No editor or notes list controls should appear.
 - **Guide (`discover`).** Choose `sk.call("POST","/menu",{"path":["Help","Discover Sidekick"]})`. Capture with `window:"guide"`. Click across the segmented control with `/click`, `window:"guide"`, `space:"window"` and window coordinates.
 - **Welcome window (`first-run`).** After a launch with existing notes and the three keys deleted: `sk.call("POST", "/screenshot", {"path": E + "/welcome.png", "window": "welcome"})` answers (it fails with "welcome window is not shown" otherwise). Its button: `sk.call("POST", "/key", {"key": "return", "window": "welcome"})`. After its button is clicked and the app is launched again, the window does not show.

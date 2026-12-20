@@ -399,7 +399,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Installs a persistent NSStatusItem in the right-side system menu bar.
     /// Left-click toggles the panel immediately (no intermediate dropdown);
-    /// right-click shows a one-item "Quit Sidekick" menu.
+    /// right-click shows the guide, Settings and Quit.
     /// The status item survives activation-policy flips (.accessory ↔ .regular) that
     /// PanelController performs in slideIn/slideOut.
     internal func installStatusItem() {
@@ -424,22 +424,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if Defaults.isPreview {
                 button.image = NSImage(systemSymbolName: "p.square.fill", accessibilityDescription: "Sidekick Preview")
             }
-            button.toolTip = (Defaults.isPreview ? "Sidekick Preview" : "Sidekick") + "  " +
-                (KeyboardShortcuts.getShortcut(for: .togglePanel)?.description ?? "") + "  ·  Right-click for Settings"
             button.target = self
             button.action = #selector(statusItemClicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
 
         self.statusItem = item
+        updateStatusItemToolTip()
         NSLog("[Sidekick] statusItem installed")
     }
 
-    /// Single click handler for the status-bar button. Branches on the event
-    /// type from `NSApp.currentEvent`: right-click attaches a transient
-    /// quit-only menu and pops it via `performClick`, then detaches; left-click
-    /// (and any other button) toggles the panel through the same code path as
-    /// the ⌃⌥⌘N hotkey.
+    func updateStatusItemToolTip() {
+        let title = Defaults.isPreview ? "Sidekick Preview" : "Sidekick"
+        let shortcut = KeyboardShortcuts.getShortcut(for: .togglePanel)
+        let hint = shortcut.map { "  " + $0.description } ?? ""
+        statusItem?.button?.toolTip = title + hint + "  ·  Right-click for Settings"
+    }
+
     @objc func statusItemClicked(_ sender: NSStatusBarButton) {
         if NSApp.currentEvent?.type == .rightMouseUp {
             let menu = NSMenu()
@@ -527,10 +528,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             hotkeyManager.onPress = { [weak self] in
                 self?.panelController.toggle()
             }
-            let ok = hotkeyManager.register()
-            if !ok {
-                NSLog("[Sidekick] failed to register ⌃⌥⌘N — is another app claiming it?")
-            }
+            hotkeyManager.register()
             let welcome = FirstRun.shouldShow() || (Defaults.isPreview && CommandLine.arguments.contains("--welcome"))
             Task { [weak self] in
                 // Decide after the first scan. Never cover an existing note with onboarding.
@@ -669,7 +667,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Status-bar > Toggle Sidekick Panel. Invokes the SAME code path as the
-    /// ⌃⌥⌘N hotkey (HotkeyManager.onPress -> panelController.toggle).
+    /// user’s global shortcut (HotkeyManager.onPress -> panelController.toggle).
     /// Do NOT add any NSApp activation-policy manipulation here —
     /// panelController.toggle() already handles the .accessory ↔ .regular flip
     /// in slideIn (line 174) and slideOut's completion (line 205).
