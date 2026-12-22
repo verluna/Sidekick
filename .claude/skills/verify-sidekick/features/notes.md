@@ -47,7 +47,7 @@ Preconditions:
 
 - New, delete and undo-delete gave these results in a probe on 2026-12-09, without captured evidence. Rename and pin were not driven.
 - `/type` and `/key` go to the note text unless `"to": "focused"`: that sends them to the title field's editor after `/focus`. Rename driven headless on 2026-12-17 (file renamed on disk), without a journey's evidence.
-- `/delete` calls the same action as Note > Delete; the menu click itself is not driven.
+- `/delete` calls the same action as Note > Delete; to drive the menu click itself use `/menu`, as the `note-delete` bullet does.
 - `note-pin` has no shortcut: `sk.call("POST", "/menu", {"path": ["Note", "Pin"]})` chooses Note > Pin (the menu is validated first, so the title is "Unpin" on a pinned note). Order and pins are stored in `.sidekick-order.json` in the notes folder.
 - A delete you do not undo leaves the copy's file in `~/.Trash`.
 - ⌘Z undoes the delete only when nothing was typed after it.
