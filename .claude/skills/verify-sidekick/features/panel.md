@@ -40,5 +40,5 @@ Preconditions:
 - `/summon` calls the same toggle as the hotkey, but the hotkey registration itself is not driven. A real hotkey press may also toggle the installed Sidekick.
 - `/settings` and `/appearance` have no user-path equivalent in the harness; `skv.key(",", "cmd")` is the user path for Settings.
 - Do not change the Notes Folder or launch at login in the debug Settings (see `../SKILL.md`, Gotchas). For `settings-keyboard`, send `sk.call("POST", "/key", {"window":"settings","key":"tab"})` and check `settingsFocus`. Reset is skipped at 480 pt. On `folder`, Return expands the actions. Tab to `reveal`, `move`, and `open` without activating them. Leave global shortcut recording and real focus unverified headlessly.
-- Headless the panel sits behind the desktop: for the panel against the screen edge, launch with `--foreground` (ask Oguz first) and use `screencapture -x -R x,y,w,h` (top-left origin; `windowFrame` is bottom-left).
+- Headless the panel sits behind the desktop: for the panel against the screen edge, launch with `--foreground` (only when Oguz asked for a `--foreground` run in this session; otherwise report it as not verified) and use `screencapture -x -R x,y,w,h` (top-left origin; `windowFrame` is bottom-left).
 - Deleting the three keys also re-runs the one-time file migration on the notes copy.

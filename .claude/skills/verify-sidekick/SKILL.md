@@ -18,7 +18,7 @@ Limits, read first:
 
 ```bash
 .claude/skills/verify-sidekick/sk-verify.sh launch          # headless; optional arg: another notes folder
-.claude/skills/verify-sidekick/sk-verify.sh launch --foreground   # only for focus, drags, hotkey; ask Oguz first
+.claude/skills/verify-sidekick/sk-verify.sh launch --foreground   # focus, drags, hotkey; only when Oguz asked for it in this session
 ```
 
 It runs `swift build` (debug), then `Scripts/debug-harness/debug-launch.sh`, which copies `Scripts/debug-harness/fixtures` to `$TMPDIR/sidekick-debug/notes`, wraps `.build/debug/Sidekick` in `$TMPDIR/sidekick-debug/SidekickDebug.app` and opens it in the background (`open -g`) with `--debug-headless --debug-port 4567 --debug-notes-folder <copy>`. Ready is the line `READY pid=… url=… notes=…`: the harness answers and the store has loaded its notes (not only "the process is up"). The panel is still hidden: `curl -s -X POST localhost:4567/summon` shows it.
@@ -81,7 +81,7 @@ Click a character: `g = {i["index"]: i for i in sk.glyphs()["glyphs"] if "fragme
 Use `/screenshot` with `"window": "settings"` for the panel while `showingSettings` is true. The separate `"welcome"` window draws with inactive title-bar buttons headless. The panel against the screen edge needs `--foreground`: `screencapture -x -R x,y,w,h out.png` (top-left origin; `windowFrame` is bottom-left origin); headless the screen shows the desktop there.
 
 Drive rules:
-- `/key` and `/type` go to the note editor unless `to`/`window` says otherwise. Never use System Events keystrokes, `cliclick` or posted `CGEvent`s in a headless run: they go to whatever app Oguz has in front. They are for `--foreground` runs only, after asking him, and after checking the debug pid is frontmost.
+- `/key` and `/type` go to the note editor unless `to`/`window` says otherwise. Never use System Events keystrokes, `cliclick` or posted `CGEvent`s in a headless run: they go to whatever app Oguz has in front. They are for `--foreground` runs, only when Oguz asked for a `--foreground` run in this session; otherwise report it as not verified. Check first that the debug pid is frontmost.
 - Headless, a ⌘ shortcut whose menu item acts on the first responder (Undo, Copy, Select All…) has no key window to act on, so the harness walks the panel's responder chain to the target, validates the item there and sends its action (`route: "menu-headless"`). Items with a fixed target (Format, Note, File) go through the main menu as usual.
 - ⌘C, ⌘X and ⌘V use the real system pasteboard, headless or not: they replace what Oguz copied.
 - `/select`, `/set`, `/search`, `/open` set state directly. Use them for setup. The behavior under proof must come from `/key`, `/type` or `/click`.

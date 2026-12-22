@@ -40,7 +40,7 @@ Preconditions:
 - **Rename (`note-rename`).** Focus the title as above, type with `sk.call("POST", "/type", {"text": "Verify title", "to": "focused"})` and send `sk.call("POST", "/key", {"key": "return", "to": "focused"})`. Wait for a note with title `Verify title` and for `Verify title.md` in `skv.NOTES`. The old path should be gone and the body bytes unchanged.
 - **Proof.** Screenshot after each step, plus `sorted(os.listdir(skv.NOTES))` before and after, written to the evidence folder.
 
-- **Drag (`note-drag`).** `/click` with `drag_to` does not do it: a drag session follows the real pointer. Needs `launch --foreground`: post `CGEvent`s (move, down, about 40 small drag steps, up) at screen points, and ask Oguz first, because this takes the mouse. A posted drag works over ssh on the MBP. `/screenshot` answers during the drag, so the mark can be captured before the release. Proof: `/state` (`folders`, order of `notes[].filename`), the file's new path, `.sidekick-order.json`.
+- **Drag (`note-drag`).** `/click` with `drag_to` does not do it: a drag session follows the real pointer. Needs `launch --foreground`: post `CGEvent`s (move, down, about 40 small drag steps, up) at screen points, only when Oguz asked for a `--foreground` run in this session; otherwise report it as not verified, because this takes the mouse. A posted drag works over ssh on the MBP. `/screenshot` answers during the drag, so the mark can be captured before the release. Proof: `/state` (`folders`, order of `notes[].filename`), the file's new path, `.sidekick-order.json`.
 
 ## Gotchas
 - A drag that starts but never marks a row: the bundle's `Info.plist` does not declare the type `com.oguzoral.sidekick.sidebar-row` (`UTExportedTypeDeclarations`).
