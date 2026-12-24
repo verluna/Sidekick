@@ -817,15 +817,17 @@ final class NoteTextView: NSTextView, NSTextStorageDelegate, NSViewToolTipOwner 
         let line = NoteTextEngine.caretRect(in: self, at: start)
         let dirty = NSRect(x: 0, y: line.minY - 3, width: NoteBuffer.editorMargin + NoteBuffer.indent(for: .checklist(checked: false)), height: line.height + 6)
         animatedTask = (start, completing ? 0 : 1)
-        taskAnimation = Task { @MainActor [weak self] in
+        // Explicit types and a captured copy of `progress`: Swift 6.1 (GitHub's macos-15 runner) cannot infer this closure otherwise.
+        taskAnimation = Task<Void, Never> { @MainActor [weak self, progress] in
             while !Task.isCancelled, let self {
-                let t = min(1, (ProcessInfo.processInfo.systemUptime - began) / Glide.duration)
-                let eased = 1 - pow(1 - t, 3)
+                let t: CGFloat = min(1, CGFloat((ProcessInfo.processInfo.systemUptime - began) / Glide.duration))
+                let eased: CGFloat = 1 - pow(1 - t, 3)
                 self.animatedTask = (start, completing ? eased : 1 - eased)
                 self.setNeedsDisplay(dirty)
                 if let progress {
-                    let fraction = progress.from + (progress.to - progress.from) * eased
-                    self.animatedProgress = (progress.start, fraction, progress.to == 1 ? sin(.pi * t) : 0)
+                    let fraction: CGFloat = progress.from + (progress.to - progress.from) * eased
+                    let pulse: CGFloat = progress.to == 1 ? sin(CGFloat.pi * t) : 0
+                    self.animatedProgress = (progress.start, fraction, pulse)
                     self.setNeedsDisplay(progress.dirty)
                 }
                 if t >= 1 {
