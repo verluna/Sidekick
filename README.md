@@ -86,4 +86,4 @@ See the [changelog](CHANGELOG.md) for the full release notes and the [roadmap](d
 
 ## License
 
-[MIT](LICENSE) © Oğuz Oral. Built with help from [Claude Code](https://claude.ai/code).
+[MIT](LICENSE) © Oğuz Oral. Built with help from [Claude Code](https://claude.ai/code) and [Codex](https://openai.com/codex).
