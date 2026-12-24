@@ -1,12 +1,12 @@
 # Using Sidekick
 
-On first launch with the latest source, click **Record Shortcut** next to **Global shortcut**, then press the key combination you want to use to show or hide Sidekick from any app. The field starts empty. If you skip it, click the menu bar icon to show or hide the panel.
+On first launch, click **Record Shortcut** next to **Global shortcut**, then press the key combination you want to use to show or hide Sidekick from any app. The field starts empty. If you skip it, click the menu bar icon to show or hide the panel.
 
 Open **Settings** with **⌘,** to set, change, or clear the shortcut. You can also right-click the menu bar icon for Settings. Updating keeps your saved shortcut, including one assigned by a previous version.
 
 ## Which version are you using?
 
-| Action | [1.6.0](https://github.com/verluna/Sidekick/releases/tag/v1.6.0) | [Latest source](../README.md#build-from-source) |
+| Action | [1.6.0](https://github.com/verluna/Sidekick/releases/tag/v1.6.0) | [1.7.0](https://github.com/verluna/Sidekick/releases/tag/v1.7.0) |
 | --- | --- | --- |
 | Global shortcut | ⌃⌥⌘N by default | Choose on first launch |
 | New note | ⌘T or ⌘N | ⌘T |
@@ -14,9 +14,9 @@ Open **Settings** with **⌘,** to set, change, or clear the shortcut. You can a
 | Open **Aa** | — | ⇧⌘F |
 | Choose a library in Settings | **Notes Folder → Browse** | **Notes folder → Open another folder** |
 
-[All 1.6.0 shortcuts](https://github.com/verluna/Sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [All shortcuts on main](#keyboard-shortcuts)
+[All 1.6.0 shortcuts](https://github.com/verluna/Sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [All 1.7.0 shortcuts](#keyboard-shortcuts)
 
-The published version, **1.6.0**, saves new libraries in `~/Library/Application Support/Sidekick`. The rest of this guide covers `main`.
+Version 1.6.0 saved new libraries in `~/Library/Application Support/Sidekick`. Updating keeps them there. The rest of this guide covers 1.7.0.
 
 ## Write a note
 

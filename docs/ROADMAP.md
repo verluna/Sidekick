@@ -18,9 +18,9 @@ Review one area at a time. Show all options side by side in a new Orca tab with 
 - Show the tool name and shortcut above the focused button. Keep the buttons in place. Press ⌥⌘T to start and skip unavailable actions as the outline moves.
 - Group the editor, toolbar and notes list for assistive navigation. Expose shortcut names and current values once. Keep controls behind Settings and Aa out of the accessibility tree.
 
-## Release candidate
+## After 1.7.0
 
-Test 1.7.0-rc.1 in daily use before starting sync. Check the first keystroke after the global shortcut, real drag and drop, and the Review Edits prompt when quitting with a conflict. Use disposable notes for conflict tests.
+Test 1.7.0 in daily use before starting sync. Check the first keystroke after the global shortcut, real drag and drop, and the Review Edits prompt when quitting with a conflict. Use disposable notes for conflict tests.
 
 ## Next review
 

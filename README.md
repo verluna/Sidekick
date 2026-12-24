@@ -10,7 +10,7 @@ Sidekick is an ADHD-friendly Markdown notepad for Mac, built to cut down on cont
 
 **Works with AI tools.** Sidekick saves each note as a plain `.md` file. With your permission, AI assistants that support local files can read and edit those notes directly. No exports or plugins needed.
 
-**[Download 1.6.0](https://github.com/verluna/Sidekick/releases/tag/v1.6.0)** · [Install guide](docs/INSTALL.md) · [Shortcuts](docs/GUIDE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+**[Download 1.7.0](https://github.com/verluna/Sidekick/releases/tag/v1.7.0)** · [Install guide](docs/INSTALL.md) · [Shortcuts](docs/GUIDE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 
 <p align="center">
   <picture>
@@ -18,7 +18,7 @@ Sidekick is an ADHD-friendly Markdown notepad for Mac, built to cut down on cont
     <img src="docs/media/panel-light.png" width="760" alt="Sidekick on the right edge of the desktop, with the Studio folder open and one of three tasks complete in Launch checklist">
   </picture>
   <br>
-  <sub>Screenshots show <strong>1.7.0-rc.1</strong> with sample notes. The latest published version is <strong>1.6.0</strong>.</sub>
+  <sub>Screenshots show <strong>1.7.0</strong> with sample notes.</sub>
 </p>
 
 ## What it does
@@ -28,9 +28,9 @@ Sidekick is an ADHD-friendly Markdown notepad for Mac, built to cut down on cont
 | **Capture** | Press <kbd>⌘T</kbd> for a new note. Sidekick saves as you type and uses the title as the filename. |
 | **Focus** | Pin a note called *Later*. When you remember something mid-task, add a line and keep going. |
 | **Write** | Type Markdown or format text directly. Paste a URL over selected text to make a link. |
-| **Organize** | Pin notes or drag them into order. In 1.7, each sidebar folder is a real folder in Finder. |
-| **Tasks** | Make a checklist with <kbd>⇧⌘L</kbd>. In 1.7, a ring beside each heading shows your progress. |
-| **Find** | Search by title, text, or link address. In 1.7, preview results with <kbd>↑</kbd> and <kbd>↓</kbd> without leaving your draft. |
+| **Organize** | Pin notes or drag them into order. Each sidebar folder is a real folder in Finder. |
+| **Tasks** | Make a checklist with <kbd>⇧⌘L</kbd>. A ring beside each heading shows your progress. |
+| **Find** | Search by title, text, or link address. Preview results with <kbd>↑</kbd> and <kbd>↓</kbd> without leaving your draft. |
 | **Use AI** | Ask your assistant to turn the action items in `Meeting.md` into a checklist. When it saves the file, the checklist appears in Sidekick. |
 
 | Browse | Write | Search |
@@ -48,13 +48,13 @@ Sidekick is an ADHD-friendly Markdown notepad for Mac, built to cut down on cont
 
 Requires macOS 14 or later. Universal download for Apple silicon and Intel, tested on Apple silicon only.
 
-1. Download `Sidekick-1.6.0.zip` from [Releases](https://github.com/verluna/Sidekick/releases/tag/v1.6.0), unzip it, and move **Sidekick.app** to Applications.
+1. Download `Sidekick-1.7.0.zip` from [Releases](https://github.com/verluna/Sidekick/releases/tag/v1.7.0), unzip it, and move **Sidekick.app** to Applications.
 2. Open Sidekick. The download isn’t notarized by Apple. If macOS blocks it, follow the [first launch instructions](docs/INSTALL.md#first-launch).
 3. Click the menu bar icon, then press <kbd>⌘T</kbd> to start a note. Change the shortcut or notes folder in **Settings** (<kbd>⌘,</kbd>).
 
-**On [main](#build-from-source)**, click **Record Shortcut** on first launch and press the keys you want to use from any app. New installs start with no global shortcut. Updates keep your saved shortcut.
+Click **Record Shortcut** on first launch and press the keys you want to use from any app. New installs start with no global shortcut. Updates keep your saved shortcut.
 
-[Updating](docs/INSTALL.md#updating) · [1.6 shortcuts](https://github.com/verluna/Sidekick/blob/v1.6.0/README.md#keyboard-shortcuts) · [1.7 shortcuts](docs/GUIDE.md#keyboard-shortcuts)
+[Updating](docs/INSTALL.md#updating) · [Shortcuts](docs/GUIDE.md#keyboard-shortcuts)
 
 ## How it works
 
@@ -80,7 +80,7 @@ The build goes to `.build/Sidekick.app` and leaves your installed app in place. 
 
 ## Status
 
-**1.6.0** is the [latest published release](https://github.com/verluna/Sidekick/releases/latest). **1.7.0-rc.1** introduced folders, checklist progress, search previews, and a chance to review unsaved edits before quitting. The latest source also lets you choose your first global shortcut during setup.
+**1.7.0** is the [latest published release](https://github.com/verluna/Sidekick/releases/latest). It adds folders, checklist progress, search previews, a chance to review unsaved edits before quitting, and a choice of global shortcut during setup.
 
 See the [changelog](CHANGELOG.md) for the full release notes and the [roadmap](docs/ROADMAP.md) for what’s next.
 

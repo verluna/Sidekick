@@ -5,10 +5,8 @@ Sidekick requires macOS 14 or later. The universal app supports Apple silicon an
 ## Download
 
 1. Open the [latest GitHub release](https://github.com/verluna/Sidekick/releases/latest).
-2. Under **Assets**, download the app archive, currently `Sidekick-1.6.0.zip`. The **Source code** archives are for developers.
+2. Under **Assets**, download the app archive, currently `Sidekick-1.7.0.zip`. The **Source code** archives are for developers.
 3. Unzip the download and drag **Sidekick.app** into **Applications**.
-
-The redesigned panel in the [README](../README.md) is in **1.7.0-rc.1**. To try it before release, [build from source](../README.md#build-from-source).
 
 ## First launch
 
@@ -20,7 +18,7 @@ Apple hasn’t notarized Sidekick. If macOS says it can’t verify the app, proc
 
 If the button is missing, try opening Sidekick again and return to **Privacy & Security**. If the warning says the app is damaged or will harm your Mac, stop and check [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445).
 
-The welcome window in 1.6.0 shows your notes folder and shortcut. Press **⌃⌥⌘N** (Control–Option–Command–N) or click the menu bar icon to show the panel. Press **⌘T** to create a note. Sidekick saves it automatically.
+On first launch, choose your notes folder and click **Record Shortcut** to set a global shortcut. Without one, click the menu bar icon to show the panel. Press **⌘T** to create a note. Sidekick saves it automatically.
 
 ## Updating
 
@@ -30,7 +28,7 @@ Sidekick doesn’t update itself. To get release notifications, choose **Watch �
 
 ## Building locally
 
-Follow the [build instructions](../README.md#build-from-source) to make an app in the checkout. The local release build uses the same notes folder as the installed app. On a fresh install from `main`, click **Record Shortcut** in the welcome card or window to choose your global shortcut. You can leave it blank and use the menu bar icon. Upgrades keep your saved shortcut.
+Follow the [build instructions](../README.md#build-from-source) to make an app in the checkout. The local release build uses the same notes folder as the installed app. On a fresh install, click **Record Shortcut** in the welcome card or window to choose your global shortcut. You can leave it blank and use the menu bar icon. Upgrades keep your saved shortcut.
 
 - `./build-and-run.sh` replaces `/Applications/Sidekick.app`, stops any running copy, and launches the new build.
 - `Scripts/package.sh <version>` creates the universal archive at `dist/Sidekick-<version>.zip`.

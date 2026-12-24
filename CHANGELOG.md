@@ -5,10 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Changed
-- New installations start without a global shortcut. Choose one on first launch or later in Settings. You can always click the menu bar icon to show or hide Sidekick. Updates keep the shortcut already saved on your Mac.
-
-## [1.7.0-rc.1] - 2026-12-18
+## [1.7.0] - 2026-12-24
 
 ### Added
 - Press ⌥⌘T in a note to focus the toolbar. Arrow keys move the outline and show each tool’s name and shortcut. Press Return to use a tool or Escape to keep writing.
@@ -24,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Drag a note to change its place, to put it in a folder or take it out, or to pin it. Drag a folder to change its place.
 
 ### Changed
+- New installations start without a global shortcut. Choose one on first launch or later in Settings. You can always click the menu bar icon to show or hide Sidekick. Updates keep the shortcut already saved on your Mac.
 - Screen readers can identify the note title and toolbar, read shortcut help in Aa, and get the width and folder state in Settings. Hidden notes and controls behind menus stay out of the way.
 - A rounded outline shows when you’re editing the note title. Press Tab or Return to go back to the note.
 - The bottom toolbar now labels Find and groups the formatting buttons. The search field shows the match count, with larger arrows below it and an expandable Replace row for the open note.
@@ -142,7 +140,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A sidebar to switch, pin, reorder and delete notes (deleted notes go to the Trash), and a resizable panel.
 - A formatting toolbar, a Format menu with shortcuts, a menu bar icon and a Settings window for the shortcut.
 
-[Unreleased]: https://github.com/verluna/Sidekick/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/verluna/Sidekick/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/verluna/Sidekick/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/verluna/Sidekick/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/verluna/Sidekick/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/verluna/Sidekick/compare/v1.5.0...v1.5.1
